@@ -316,7 +316,7 @@ function EnsurePreRequisites
         throw "Please login to azure via `az login` and retry."
     }
 
-    $errOut = $($retVal = & {az extension add --upgrade --name connectedk8s -y}) 2>&1
+    $errOut = $($retVal = & {az extension add --upgrade --name connectedk8s -y --debug}) 2>&1
     if ($LASTEXITCODE -ne 0)
     {
         throw "Error upgrading extension connecktedk8s : $errOut"
